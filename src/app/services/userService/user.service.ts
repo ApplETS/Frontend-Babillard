@@ -6,7 +6,7 @@ import { ApiService } from "@services/apiService/api.service";
   providedIn: "root",
 })
 export class UserService extends ApiService {
-  protected override apiController: string = "me";
+  protected override apiController: string = "me"
   public userInfo = signal<UserResponseDTO | undefined>(undefined);
 
   public async getUserInfo() {

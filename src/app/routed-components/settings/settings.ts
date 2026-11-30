@@ -8,13 +8,12 @@ import {
   OnInit,
   signal,
 } from "@angular/core";
-import { TranslocoDirective, TranslocoPipe, TranslocoService } from "@jsverse/transloco";
-import { disabled, form, FormField, required } from "@angular/forms/signals";
+import { TranslocoDirective} from "@jsverse/transloco";
+import { disabled, form, FormField } from "@angular/forms/signals";
 import { LoadingSpinner } from "@components/loading-spinner/loading-spinner";
 import { InputWrapper } from "@components/input-wrapper/input-wrapper";
 import { LangSwitcher } from "@components/lang-switcher/lang-switcher";
 import { ThemeSwitcher } from "@components/theme-switcher/theme-switcher";
-import { AuthService } from "@services/authService/auth.service";
 import { UserUpdateDTO } from "@models/userUpdateDTO.interface";
 import { UserService } from "@services/userService/user.service";
 
@@ -40,6 +39,7 @@ export class Settings {
 
   private readonly savedSettings = linkedSignal<SettingsFormModel>(() => {
     const user = this.userService.userInfo();
+    console.log(user);
     return {
       id: user?.id ?? "",
       name: user?.name ?? "",

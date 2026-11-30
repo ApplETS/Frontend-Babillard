@@ -8,12 +8,12 @@
   <form (submit)="saveSettings($event)" class="space-y-6">
     <!-- Section Profil -->
     <div class="rounded-xl border border-base-300 bg-base-100 p-6 shadow-sm">
-      <h2 class="mb-4 text-lg font-semibold">{{ t('profile.heading') }}</h2>
+      <h2 class="mb-4 text-lg font-semibold">{{ t('profile-section.title') }}</h2>
 
       <!-- Avatar Upload -->
       <div class="mb-6 flex items-center gap-4">
         <div class="avatar">
-          <div class="w-16 rounded-full ring ring-primary ring-offset-2 ring-offset-base-100">
+          <div class="w-24 rounded-full ring ring-primary ring-offset-2 ring-offset-base-100">
             @if (avatarPreview() || currentAvatarUrl()) {
               <img [src]="avatarPreview() || currentAvatarUrl()" alt="Avatar" />
             } @else {
@@ -29,7 +29,7 @@
             @if (isUploadingAvatar()) {
               <app-loading-spinner />
             }
-            {{ t('profile.changeAvatar') }}
+            {{ t('profile-section.changeAvatar') }}
           </label>
           <input
             id="avatarInput"
@@ -38,7 +38,7 @@
             class="hidden"
             (change)="onAvatarSelected($event)"
           />
-          <p class="mt-1 text-xs opacity-60">{{ t('profile.avatarHint') }}</p>
+          <p class="mt-1 text-xs opacity-60">{{ t('profile-section.avatarHint') }}</p>
         </div>
       </div>
 
@@ -47,21 +47,28 @@
         <div>
           <app-input-wrapper
             [formField]="settingsForm.email"
-            translationKey="settings.profile.email"
+            translationKey='settings.profile-section.email'
             inputType="email"
           />
-          <p class="-mt-3 mb-4 text-xs opacity-60">{{ t('profile.emailReadOnly') }}</p>
+          <p class="-mt-3 mb-4 text-xs opacity-60">{{ t('profile-section.emailReadOnly') }}</p>
+        </div>
+
+        <div>
+          <app-input-wrapper
+            [formField]="settingsForm.name"
+            translationKey="settings.profile-section.name"
+          />
         </div>
 
         <app-input-wrapper
           [formField]="settingsForm.organization"
-          translationKey="settings.profile.organization"
+          translationKey="settings.profile-section.organization"
         />
 
         <div class="sm:col-span-2">
           <app-input-wrapper
             [formField]="settingsForm.profileDescription"
-            translationKey="settings.profile.description"
+            translationKey="settings.profile-section.description"
           >
             <textarea
               id="profileDescriptionInput"
@@ -76,68 +83,66 @@
 
     <!-- Social & Website Links -->
     <div class="rounded-xl border border-base-300 bg-base-100 p-6 shadow-sm">
-      <h2 class="mb-4 text-lg font-semibold">{{ t('links.heading') }}</h2>
-
+      <h2 class="mb-4 text-lg font-semibold">{{ t('socials-section.title') }}</h2>
       <div class="grid gap-x-4 sm:grid-cols-2">
         <app-input-wrapper
           [formField]="settingsForm.webSiteLink"
-          translationKey="settings.links.website"
+          translationKey="settings.socials-section.links.website"
           inputType="url"
         />
         <app-input-wrapper
           [formField]="settingsForm.linkedInLink"
-          translationKey="settings.links.linkedin"
+          translationKey="settings.socials-section.links.linkedin"
           inputType="url"
         />
         <app-input-wrapper
           [formField]="settingsForm.discordLink"
-          translationKey="settings.links.discord"
+          translationKey="settings.socials-section.links.discord"
         />
         <app-input-wrapper
           [formField]="settingsForm.xLink"
-          translationKey="settings.links.x"
+          translationKey="settings.socials-section.links.x"
           inputType="url"
         />
         <app-input-wrapper
           [formField]="settingsForm.instagramLink"
-          translationKey="settings.links.instagram"
+          translationKey="settings.socials-section.links.instagram"
           inputType="url"
         />
         <app-input-wrapper
           [formField]="settingsForm.facebookLink"
-          translationKey="settings.links.facebook"
+          translationKey="settings.socials-section.links.facebook"
           inputType="url"
         />
         <app-input-wrapper
           [formField]="settingsForm.redditLink"
-          translationKey="settings.links.reddit"
+          translationKey="settings.socials-section.links.reddit"
           inputType="url"
         />
         <app-input-wrapper
           [formField]="settingsForm.tikTokLink"
-          translationKey="settings.links.tiktok"
+          translationKey="settings.socials-section.links.tiktok"
           inputType="url"
         />
       </div>
+      <p class="m-1 mb-4 text-xs opacity-60">{{ t('socials-section.info') }}</p>
     </div>
 
     <!-- App Preferences -->
     <div class="rounded-xl border border-base-300 bg-base-100 p-6 shadow-sm">
-      <h2 class="mb-4 text-lg font-semibold">{{ t('preferences.heading') }}</h2>
+      <h2 class="mb-4 text-lg font-semibold">{{ t('display-section.title') }}</h2>
 
       <div class="space-y-4">
         <div class="flex items-center justify-between">
           <div>
-            <p class="text-sm font-bold">{{ t('preferences.language') }}</p>
-            <p class="text-xs opacity-70">{{ t('preferences.languageDesc') }}</p>
+            <p class="text-sm font-bold">{{ t('display-section.language') }}</p>
           </div>
           <app-lang-switcher />
         </div>
 
         <div class="flex items-center justify-between border-t border-base-200 pt-4">
           <div>
-            <p class="text-sm font-bold">{{ t('preferences.theme') }}</p>
-            <p class="text-xs opacity-70">{{ t('preferences.themeDesc') }}</p>
+            <p class="text-sm font-bold">{{ t('display-section.theme') }}</p>
           </div>
           <app-theme-switcher />
         </div>
@@ -148,10 +153,10 @@
     <div class="flex items-center justify-between pt-2">
       <div>
         @if (saveSuccess()) {
-          <span class="text-sm font-medium text-success">{{ t('actions.savedSuccess') }}</span>
+          <span class="text-sm font-medium text-success">{{ t('savedSuccess') }}</span>
         }
         @if (saveError()) {
-          <span class="text-sm font-medium text-error">{{ t('actions.savedError') }}</span>
+          <span class="text-sm font-medium text-error">{{ t('savedError') }}</span>
         }
       </div>
 
@@ -162,7 +167,7 @@
           [disabled]="!hasChanges() || isSaving()"
           (click)="resetForm()"
         >
-          {{ t('actions.cancel') }}
+          {{ t('cancel') }}
         </button>
 
         <button
@@ -173,7 +178,7 @@
           @if (isSaving()) {
             <app-loading-spinner />
           }
-          {{ t('actions.save') }}
+          {{ t('save') }}
         </button>
       </div>
     </div>

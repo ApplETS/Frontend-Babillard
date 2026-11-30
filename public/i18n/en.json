@@ -314,58 +314,47 @@
   },
   "settings": {
     "title": "Settings",
+    "subtitle": "Update personal information",
     "save": "Save",
-    "400": "Password credentials do not match",
+    "cancel": "Cancel",
     "200": "Settings updated",
-    "socials": "Socials",
-    "appearance": "Display",
-    "password": "Password",
-    "profile": "Profile",
     "socials-section": {
       "title": "Socials",
       "info": "Your socials will be displayed on your profile page, which is accessible by other users. We will not share nor use your socials for any other purpose.",
       "save": "Save",
       "changes": "Changes detected, save to update",
-      "cancel": "Cancel"
+      "links": {
+        "website": "Your personal website",
+        "discord": "Discord account",
+        "instagram": "Instagram account",
+        "reddit": "Reddit account",
+        "linkedin": "Linkedin account",
+        "x": "X account",
+        "facebook": "Facebook account",
+        "tiktok": "TikTok account"
+      }
     },
     "profile-section": {
-      "title": "Profile",
+      "title": "Profile information",
       "drop-picture": "Drop a picture here or click to upload",
       "delete-picture": "Delete picture",
-      "company-name": "Company name",
+      "organization": "Organization name",
       "email": "Email",
+      "emailReadOnly": "Email on read only",
+      "name": "Username",
       "activity": "Activity field",
       "scientific-club": "Scientific Club",
-      "ets": "ETS",
       "sve": "Student Life Service",
-      "aeets": "AEETS",
       "description": "Description",
       "website": "Website",
-      "save": "Save",
-      "200": "Profile updated",
-      "changes": "Changes detected, save to update",
-      "cancel": "Cancel",
-      "field-required": "A {field} is required"
-    },
-    "password-section": {
-      "title": "Password",
-      "new-password": "New password",
-      "confirm-new-password": "Confirm new password",
-      "save": "Save",
-      "200": "Password saved",
-      "changes": "Changes detected, save to update",
-      "cancel": "Cancel",
-      "passwords-must-match": "Passwords do not match"
+      "field-required": "A {field} is required",
+      "changeAvatar": "Change profile picture",
+      "avatarHint": "Click the button or slide an image"
     },
     "display-section": {
-      "title": "Display",
+      "title": "Preference Option",
       "language": "Language",
-      "theme": "Theme",
-      "save": "Save",
-      "light": "Light",
-      "dark": "Dark",
-      "english": "English",
-      "french": "French"
+      "theme": "Theme"
     },
     "dialog": {
       "title": "Reset your changes",

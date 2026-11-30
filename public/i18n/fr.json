@@ -313,67 +313,54 @@
 		"none": "Aucune"
 	},
 	"settings": {
-		"title": "Paramètres",
-		"save": "Enregistrer",
-		"400": "Les mots de passe ne correspondent pas",
-		"200": "Paramètres enregistrés",
-		"socials": "Réseaux sociaux",
-		"appearance": "Apparence",
-		"password": "Mot de passe",
-		"profile": "Profil",
-		"socials-section": {
-			"title": "Réseaux sociaux",
-			"info": "Les réseaux sociaux que vous choisissez seront affichées sur votre profil, lequel est accessible publiquement aux autres utilisateurs. Nous tenons à vous rassurer que nous ne publierons rien sur vos réseaux.",
-			"save": "Enregistrer",
-			"changes": "Changements détectés, enregistrez pour appliquer les modifications",
-			"cancel": "Annuler"
-		},
-		"profile-section": {
-			"title": "Profil",
-			"drop-picture": "Cliquez pour téléverser ou glissez-déposez une image ici",
-			"delete-picture": "Supprimer l'image",
-			"company-name": "Nom de l'organisation",
-			"email": "Courriel",
-			"activity": "Secteur d'activité",
-			"scientific-club": "Club scientifique",
-			"ets": "ETS",
-			"sve": "Service à la vie étudiante",
-			"aeets": "AEETS",
-			"description": "Description",
-			"website": "Site web",
-			"save": "Enregistrer",
-			"200": "Profil enregistré",
-			"changes": "Changements détectés, enregistrez pour appliquer les modifications",
-			"cancel": "Annuler",
-			"field-required": "Un {field} est obligatoire"
-		},
-		"password-section": {
-			"title": "Mot de passe",
-			"new-password": "Nouveau mot de passe",
-			"confirm-new-password": "Confirmer le nouveau mot de passe",
-			"save": "Enregistrer",
-			"200": "Mot de passe enregistré",
-			"changes": "Changements détectés, enregistrez pour appliquer les modifications",
-			"cancel": "Annuler",
-			"passwords-must-match": "Les mots de passe ne correspondent pas"
-		},
-		"display-section": {
-			"title": "Apparence",
-			"language": "Langue",
-			"theme": "Thème",
-			"save": "Enregistrer",
-			"light": "Pâle",
-			"dark": "Foncé",
-			"english": "Anglais",
-			"french": "Français"
-		},
-		"dialog": {
-			"title": "Réinitialiser les changements?",
-			"message": "Êtes-vous sûr de vouloir réinitialiser les changements? Toutes les modifications non enregistrées seront perdues.",
-			"yes": "Oui",
-			"no": "Non"
-		}
-	},
+    "title": "Paramètres",
+    "subtitle": "Modification des informations personnelles",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "200": "Paramètres enregistrés",
+    "socials": "Réseaux sociaux",
+    "socials-section": {
+      "title": "Réseaux sociaux",
+      "info": "Les réseaux sociaux que vous choisissez seront affichées sur votre profil, lequel est accessible publiquement aux autres utilisateurs. Nous tenons à vous rassurer que nous ne publierons rien sur vos réseaux.",
+      "changes": "Changements détectés, enregistrez pour appliquer les modifications",
+      "links": {
+        "website": "Site personnel",
+        "discord": "Compte Discord",
+        "instagram": "Compte Instagram",
+        "reddit": "Compte Reddit",
+        "linkedin": "Comtpe Linkedin",
+        "x": "Compte X",
+        "facebook": "Compte Facebook",
+        "Tiktok": "Compte TikTok"
+      }
+    },
+    "profile-section": {
+      "title": "Information du Profile",
+      "drop-picture": "Cliquez pour téléverser ou glissez-déposez une image ici",
+      "delete-picture": "Supprimer l'image",
+      "organization": "Nom de l'organisation",
+      "email": "Courriel",
+      "emailReadOnly": "Courriel en lecture seule",
+      "name": "Nom d'utilisateur",
+      "description": "Description",
+      "website": "Site web",
+      "changes": "Changements détectés, enregistrez pour appliquer les modifications",
+      "field-required": "Un {field} est obligatoire",
+      "changeAvatar": "Changer votre photo de profile",
+      "avatarHint": "Cliquer sur le bouton ou glisser une image"
+    },
+    "display-section": {
+      "title": "Option de préférence",
+      "language": "Langue",
+      "theme": "Thème"
+    },
+    "dialog": {
+      "title": "Réinitialiser les changements?",
+      "message": "Êtes-vous sûr de vouloir réinitialiser les changements? Toutes les modifications non enregistrées seront perdues.",
+      "yes": "Oui",
+      "no": "Non"
+    }
+  },
 	"calendar": {
 		"filters": "Secteurs d'activité",
 		"week": "Semaine",
