@@ -347,7 +347,8 @@
       "changes": "Changements détectés, enregistrez pour appliquer les modifications",
       "field-required": "Un {field} est obligatoire",
       "changeAvatar": "Changer votre photo de profile",
-      "avatarHint": "Cliquer sur le bouton ou glisser une image"
+      "avatarHint": "Cliquer sur le bouton ou glisser une image",
+      "dragDropHint": "Glisser et déposser une image"
     },
     "display-section": {
       "title": "Option de préférence",

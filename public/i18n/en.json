@@ -349,7 +349,8 @@
       "website": "Website",
       "field-required": "A {field} is required",
       "changeAvatar": "Change profile picture",
-      "avatarHint": "Click the button or slide an image"
+      "avatarHint": "Click the button or slide an image",
+      "dragDropHint": "Drag and drop an image"
     },
     "display-section": {
       "title": "Preference Option",
