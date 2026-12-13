@@ -317,6 +317,8 @@
     "subtitle": "Update personal information",
     "save": "Save",
     "cancel": "Cancel",
+    "savedSuccess": "Settings updated successfully",
+    "savedError": "Settings didn't update",
     "200": "Settings updated",
     "socials-section": {
       "title": "Socials",

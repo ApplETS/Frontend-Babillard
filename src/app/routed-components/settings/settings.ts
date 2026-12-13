@@ -1,11 +1,8 @@
 import {
   Component,
   computed,
-  effect,
   inject,
-  Input,
   linkedSignal,
-  OnInit,
   signal,
 } from "@angular/core";
 import { TranslocoDirective} from "@jsverse/transloco";
@@ -153,11 +150,11 @@ export class Settings {
     try {
       const file = this.pendingAvatarFile();
       if (file) {
-        // await this.userService.updateAvatar(file);
+        await this.userService.updateAvatar(file);
         this.pendingAvatarFile.set(null);
       }
 
-      // await this.userService.updateUserInfo(this.profileModel());
+      await this.userService.updateUserInfo(this.profileModel());
       this.saveSuccess.set(true);
       this.saveSuccess.set(true);
     } catch {
