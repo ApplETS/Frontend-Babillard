@@ -221,8 +221,20 @@
         </button>
         }
 
+        @if (refusalForm().submitting()) {
+        <p>
+          Envoi en cours... <span class="loading loading-spinner loading-lg h-10 w-10"></span>
+        </p> 
+        }
+
         @if (showRefusalForm()) {
-          Refusal actif
+          <form [formRoot]="refusalForm">
+            <app-input-wrapper [translationKey]="event()?.state === EventState.OnHold ? 'approval.refuse-question' : 'approval.deactivate-question'" [formField]="refusalForm" />
+            <div class="flex gap-2">
+              <button type="button" class="btn btn-error">Submit</button>
+              <button type="button" class="btn btn-secondary">Cancel</button>
+            </div>
+          </form>
         }
         <!-- (
 					)}

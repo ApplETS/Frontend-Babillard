@@ -9,18 +9,7 @@ import {
   signal,
   viewChild,
 } from "@angular/core";
-import {
-  debounce,
-  disabled,
-  FieldTree,
-  form,
-  FormField,
-  maxLength,
-  required,
-  submit,
-  TreeValidationResult,
-  validate,
-} from "@angular/forms/signals";
+import { debounce, disabled, FieldTree, form, FormField, maxLength, required, submit, TreeValidationResult, validate, FormRoot } from "@angular/forms/signals";
 import { Combobox } from "@components/combobox/combobox";
 import { FaIconComponent } from "@fortawesome/angular-fontawesome";
 import { faMobileScreen, faXmark } from "@fortawesome/free-solid-svg-icons";
@@ -38,6 +27,7 @@ import {
 import { TagService } from "@services/tagService/tag-service";
 import { MarkdownComponent } from "ngx-markdown";
 import { ImageCroppedEvent, ImageCropperComponent } from "ngx-image-cropper";
+import { InputWrapper } from "@components/input-wrapper/input-wrapper";
 
 @Component({
   selector: "app-post-details",
@@ -49,7 +39,9 @@ import { ImageCroppedEvent, ImageCropperComponent } from "ngx-image-cropper";
     Combobox,
     MarkdownComponent,
     ImageCropperComponent,
-  ],
+    FormRoot,
+    InputWrapper
+],
   styles: `
     @reference "#styles.css";
 
@@ -228,15 +220,15 @@ export class PostDetails implements OnInit {
     signal<CropImageForm>({ image: null, croppedImage: null, imageUrl: "" }),
     (schema) => {
       required(schema.image, {
-        when: () => this.modalMode() !== ModalMode.moderator,
+        when: () => this.modalMode() !== ModalMode.moderator && this.event() === null,
         message: "post.modal.image-required-error",
       });
       required(schema.croppedImage, {
-        when: () => this.modalMode() !== ModalMode.moderator,
+        when: () => this.modalMode() !== ModalMode.moderator && this.event() === null,
         message: "post.modal.image-required-error",
       });
       required(schema.imageUrl, {
-        when: () => this.modalMode() !== ModalMode.moderator,
+        when: () => this.modalMode() !== ModalMode.moderator && this.event() === null,
         message: "post.modal.image-required-error",
       });
       validate(schema.image, ({ valueOf }) => {
@@ -377,11 +369,17 @@ export class PostDetails implements OnInit {
     }
   }
 
-  handleApprove() {}
+  handleApprove() {
+    
+  }
+
+  private async submitApprovalForm(form: FieldTree<string>): Promise<TreeValidationResult> {
+
+  }
 
   showRefusalForm = signal(false);
   refusalForm = form<string>(signal(""), (schema) => {
-    required(schema);
+    required(schema, { when: () => this.showRefusalForm() });
     validate(schema, ({ value}) => {
       if (value().trim().length === 0) {
         return { kind: "empty" };

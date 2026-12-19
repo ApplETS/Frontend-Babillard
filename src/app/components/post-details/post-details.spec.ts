@@ -14,6 +14,7 @@ import { EventState } from "@models/event-state";
 import { Event as ModelEvent } from "@models/event";
 import { MarkdownService } from "ngx-markdown";
 import { ImageCroppedEvent } from "ngx-image-cropper";
+import { ApprovalService } from "@services/approvalService/approval.service";
 
 describe("PreviewDetails", () => {
   let component: PostDetails;
@@ -27,6 +28,10 @@ describe("PreviewDetails", () => {
     postDraft: vi.fn(),
     updateDraft: vi.fn(),
     deleteEvent: vi.fn(),
+  };
+
+  const approvalService = { 
+    setApprovalEventStatus: vi.fn()
   };
 
   const closedCount = signal(0);
@@ -56,6 +61,7 @@ describe("PreviewDetails", () => {
       providers: [
         { provide: TagService, useValue: tagService },
         { provide: OrganizerEventService, useValue: organizerEventService },
+        { provide: ApprovalService, useValue: approvalService },
         MarkdownService,
       ],
     }).compileComponents();
@@ -473,4 +479,27 @@ describe("PreviewDetails", () => {
     expect(component.imageUrl()).toBe("");
     expect(component.cropMenuOpened()).toBe(true);
   });
+
+  it("should not call ApprovalService.setApprovalEventStatus() when status is not 'Moderator'", async () => {
+    modalMode.set(ModalMode.modify);
+    event.set({
+      id: "1",
+      title: "Test Title",
+      content: "",
+      imageAltText: "",
+      imageUrl: "",
+      publicationDate: null,
+      eventEndDate: "",
+      eventStartDate: "",
+      state: EventState.OnHold,
+      organizer: null,
+      tags: []
+    });
+    component.showRefusalForm.set(true);
+    await fixture.whenStable();
+
+    component.handleApprove();
+
+    expect(approvalService.setApprovalEventStatus).not.toHaveBeenCalled();
+  })
 });
