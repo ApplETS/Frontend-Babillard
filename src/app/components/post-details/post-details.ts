@@ -372,7 +372,7 @@ export class PostDetails implements OnInit {
   }
 
   resetRefusalForm() {
-    this.refusalForm().value.set("");
+    this.statusForm().value.set("");
     this.showRefusalForm.set(false);
   }
 
@@ -381,7 +381,7 @@ export class PostDetails implements OnInit {
       return;
     }
 
-    const success = await submit(this.refusalForm, (field) => this.submitApprovalForm(field, EventState.Approved));
+    const success = await submit(this.statusForm, (field) => this.submitApprovalForm(field, EventState.Approved));
     if (success) this.closed.emit(true);
   }
 
@@ -390,12 +390,12 @@ export class PostDetails implements OnInit {
       return;
     }
 
-    if (this.refusalForm().invalid()) {
-      this.refusalForm().markAsDirty();
+    if (this.statusForm().invalid()) {
+      this.statusForm().markAsDirty();
       return;
     }
 
-    const success = await submit(this.refusalForm, (field) => this.submitApprovalForm(field, EventState.Denied));
+    const success = await submit(this.statusForm, (field) => this.submitApprovalForm(field, EventState.Denied));
     if (success) this.closed.emit(true);
   }
 
@@ -408,15 +408,15 @@ export class PostDetails implements OnInit {
   }
 
   showRefusalForm = signal(false);
-  refusalForm = form<string>(signal(""), (schema) => {
-    required(schema, { when: () => this.showRefusalForm() });
+  statusForm = form<string>(signal(""), (schema) => {
+    required(schema, { when: () => this.showRefusalForm(), message: "approval.give-reason" });
     validate(schema, ({ value }) => {
-      if (!this.showRefusalForm()) {
+      if (!this.showRefusalForm() || value().length === 0) {
         return null;
       }
 
       if (value().trim().length === 0) {
-        return { kind: "empty" };
+        return { kind: "required", message: "approval.give-reason" };
       }
 
       return null;

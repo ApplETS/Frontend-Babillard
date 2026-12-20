@@ -508,13 +508,13 @@ describe("PreviewDetails", () => {
   });
 
   it("should reset refusal form when resetRefusalForm() is called", async () => {
-    component.refusalForm().value.set("Some refusal reason");
+    component.statusForm().value.set("Some refusal reason");
     component.showRefusalForm.set(true);
     await fixture.whenStable();
 
     component.resetRefusalForm();
 
-    expect(component.refusalForm().value()).toBe("");
+    expect(component.statusForm().value()).toBe("");
     expect(component.showRefusalForm()).toBe(false);
     expect(approvalService.setApprovalEventStatus).not.toHaveBeenCalled();
   });
@@ -524,7 +524,7 @@ describe("PreviewDetails", () => {
     event.set(approvalEvent);
 
     component.showRefusalForm.set(true);
-    component.refusalForm().value.set("Some refusal reason");
+    component.statusForm().value.set("Some refusal reason");
     await fixture.whenStable();
 
     await component.handleRefusal();
@@ -537,9 +537,9 @@ describe("PreviewDetails", () => {
     modalMode.set(ModalMode.moderator);
     event.set(approvalEvent);
     component.showRefusalForm.set(false);
-    component.refusalForm().value.set("");
+    component.statusForm().value.set("");
     await fixture.whenStable();
-    expect(component.refusalForm().valid()).toBe(true);
+    expect(component.statusForm().valid()).toBe(true);
 
     await component.handleApproval();
 
@@ -551,14 +551,14 @@ describe("PreviewDetails", () => {
     modalMode.set(ModalMode.moderator);
     event.set(approvalEvent);
     component.showRefusalForm.set(true);
-    component.refusalForm().value.set("Some refusal reason");
+    component.statusForm().value.set("Some refusal reason");
     await fixture.whenStable();
 
     component.resetRefusalForm();
 
-    expect(component.refusalForm().value()).toBe("");
+    expect(component.statusForm().value()).toBe("");
     expect(component.showRefusalForm()).toBe(false);
-    expect(component.refusalForm().valid()).toBe(true);
+    expect(component.statusForm().valid()).toBe(true);
     await fixture.whenStable();
 
     await component.handleApproval();
@@ -572,16 +572,16 @@ describe("PreviewDetails", () => {
     approvalService.setApprovalEventStatus.mockRejectedValue(new Error("Some error occurred"));
     event.set(approvalEvent);
     component.showRefusalForm.set(false);
-    component.refusalForm().value.set("");
+    component.statusForm().value.set("");
     await fixture.whenStable();
-    expect(component.refusalForm().valid()).toBe(true);
+    expect(component.statusForm().valid()).toBe(true);
 
     await component.handleApproval();
 
     expect(approvalService.setApprovalEventStatus).toHaveBeenCalledWith("1", EventState.Approved, "");
     expect(closedCount(), "closed event should not have been called").toBe(0);
-    expect(component.refusalForm().errors(), "form should have errors").length(1);
-    const error = component.refusalForm().errors()![0];
+    expect(component.statusForm().errors(), "form should have errors").length(1);
+    const error = component.statusForm().errors()![0];
     expect(error.kind, "error kind should be 'serverError'").toBe("serverError");
     expect(error.message, "error message should be 'approval.modal.error-toast-message'").toBe(
       "approval.modal.error-toast-message",
