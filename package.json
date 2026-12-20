@@ -7,6 +7,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
+    "test:ui": "ng test --ui",
     "lint": "ng lint",
     "prettier": "prettier --write \"src/**/*.{ts,html,scss,json}\"",
     "prettier:check": "npx prettier --check 'src/**/*.{ts,html,scss,json}'"

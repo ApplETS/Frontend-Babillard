@@ -192,15 +192,17 @@
 		"error-fetching-events": "Une erreur est survenue lors du chargement des publications",
 		"none": "Aucune"
 	},
-	"approbations": {
+	"approval": {
 		"title": "Approbations",
 		"search": "Rechercher",
+		"search-placeholder": "Pub 100 Génies",
 		"no-post": "Aucune publication",
 		"activity-area-filters": "Secteur d'activité",
 		"table": {
 			"author": "Auteur",
 			"title": "Titre",
 			"release-date": "Date de publication",
+			"undefined-release-date": "Date de publication indéfinie",
 			"status": "Statut",
 			"open": "Ouvrir"
 		},
@@ -414,5 +416,8 @@
 	},
 	"search": {
 		"action-empty": "Effacer la recherche"
+	},
+	"form-submitting-indicator": {
+		"submitting": "Envoi en cours..."
 	}
 }

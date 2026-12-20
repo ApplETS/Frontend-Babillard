@@ -1,0 +1,66 @@
+<div class="overflow-auto h-full">
+  <table class="table rounded-lg my-4 w-full">
+    <thead class="bg-base-300 rounded-t-lg h-17">
+      <tr class="text-base-content text-base font-bold">
+        @for (header of headers(); track header.key) {
+          <th>
+            <div class="flex gap-4 items-center" [transloco]="header.label"></div>
+          </th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (event of events(); track event.id) {
+        @let eventState = newsStatuses[event.state];
+        <tr class="border-b-2 border-base-300">
+          <td>
+            <div class="text-base flex items-center space-x-2">
+              <div class="avatar mr-3">
+                <app-avatar
+                  [user]="event.organizer"
+                  size="w-10 h-10"
+                  textSize="text-xl"
+                  color="bg-base-300"
+                />
+              </div>
+              <div>
+                <div>{{ event.organizer?.organization }}</div>
+                <div class="text-secondary">
+                  {{
+                    event.organizer?.activityArea
+                      ? activityAreaName(event.organizer!.activityArea!)
+                      : ""
+                  }}
+                </div>
+              </div>
+            </div>
+          </td>
+          <td>{{ event.title ?? "-" }}</td>
+          <td>
+            @if (event.eventStartDate) {
+              {{ event.eventStartDate | translocoDate: { timeStyle: "short", dateStyle: "long" } }}
+            } @else {
+              <span transloco="approval.table.undefined-release-date"></span>
+            }
+          </td>
+          <td>
+            <div
+              class="py-4 px-4 badge text-black"
+              [class]="eventState.color"
+              transloco="post.filters.{{ eventState.label }}"
+            ></div>
+          </td>
+          <td>
+            <button
+              class="btn btn-accent w-full"
+              (click)="selectedEvent.emit(event)"
+              transloco="approval.table.open"
+            >
+              a
+            </button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

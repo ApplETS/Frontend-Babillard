@@ -20,6 +20,7 @@ import {
   submit,
   TreeValidationResult,
   validate,
+  FormRoot,
 } from "@angular/forms/signals";
 import { Combobox } from "@components/combobox/combobox";
 import { FaIconComponent } from "@fortawesome/angular-fontawesome";
@@ -38,6 +39,9 @@ import {
 import { TagService } from "@services/tagService/tag-service";
 import { MarkdownComponent } from "ngx-markdown";
 import { ImageCroppedEvent, ImageCropperComponent } from "ngx-image-cropper";
+import { InputWrapper } from "@components/input-wrapper/input-wrapper";
+import { ApprovalService } from "@services/approvalService/approval.service";
+import { FormSubmittingIndicator } from "@components/form-submitting-indicator/form-submitting-indicator";
 
 @Component({
   selector: "app-post-details",
@@ -49,6 +53,9 @@ import { ImageCroppedEvent, ImageCropperComponent } from "ngx-image-cropper";
     Combobox,
     MarkdownComponent,
     ImageCropperComponent,
+    FormRoot,
+    InputWrapper,
+    FormSubmittingIndicator,
   ],
   styles: `
     @reference "#styles.css";
@@ -73,6 +80,7 @@ export class PostDetails implements OnInit {
 
   tagService = inject(TagService);
   organizerEventService = inject(OrganizerEventService);
+  approvalService = inject(ApprovalService);
   protected readonly Constants = Constants;
   private readonly defaultForm: PostDetailsForm = {
     content: "",
@@ -228,15 +236,15 @@ export class PostDetails implements OnInit {
     signal<CropImageForm>({ image: null, croppedImage: null, imageUrl: "" }),
     (schema) => {
       required(schema.image, {
-        when: () => this.modalMode() !== ModalMode.moderator,
+        when: () => this.modalMode() !== ModalMode.moderator && this.event() === null,
         message: "post.modal.image-required-error",
       });
       required(schema.croppedImage, {
-        when: () => this.modalMode() !== ModalMode.moderator,
+        when: () => this.modalMode() !== ModalMode.moderator && this.event() === null,
         message: "post.modal.image-required-error",
       });
       required(schema.imageUrl, {
-        when: () => this.modalMode() !== ModalMode.moderator,
+        when: () => this.modalMode() !== ModalMode.moderator && this.event() === null,
         message: "post.modal.image-required-error",
       });
       validate(schema.image, ({ valueOf }) => {
@@ -251,6 +259,7 @@ export class PostDetails implements OnInit {
 
         return null;
       });
+      disabled(schema, () => this.postForm().disabled());
     },
   );
 
@@ -375,6 +384,70 @@ export class PostDetails implements OnInit {
       }
     }
   }
+
+  resetRefusalForm() {
+    this.statusForm().value.set("");
+    this.showRefusalForm.set(false);
+  }
+
+  async handleApproval() {
+    if (this.modalMode() !== ModalMode.moderator) {
+      return;
+    }
+
+    const success = await submit(this.statusForm, (field) =>
+      this.submitApprovalForm(field, EventState.Approved),
+    );
+    if (success) this.closed.emit(true);
+  }
+
+  async handleRefusal() {
+    if (this.modalMode() !== ModalMode.moderator) {
+      return;
+    }
+
+    if (this.statusForm().invalid()) {
+      this.statusForm().markAsDirty();
+      return;
+    }
+
+    const success = await submit(this.statusForm, (field) =>
+      this.submitApprovalForm(field, EventState.Denied),
+    );
+    if (success) this.closed.emit(true);
+  }
+
+  private async submitApprovalForm(
+    form: FieldTree<string>,
+    eventStatus: EventState,
+  ): Promise<TreeValidationResult> {
+    try {
+      await this.approvalService.setApprovalEventStatus(
+        this.event()!.id,
+        eventStatus,
+        form().value(),
+      );
+    } catch {
+      return { kind: "serverError", message: "approval.modal.error-toast-message" };
+    }
+  }
+
+  showRefusalForm = signal(false);
+  statusForm = form<string>(signal(""), (schema) => {
+    required(schema, { when: () => this.showRefusalForm(), message: "approval.give-reason" });
+    validate(schema, ({ value }) => {
+      if (!this.showRefusalForm() || value().length === 0) {
+        return null;
+      }
+
+      if (value().trim().length === 0) {
+        return { kind: "required", message: "approval.give-reason" };
+      }
+
+      return null;
+    });
+    disabled(schema, () => this.modalMode() !== ModalMode.moderator);
+  });
 }
 
 export interface CropImageForm {

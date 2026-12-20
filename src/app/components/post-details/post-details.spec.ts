@@ -14,6 +14,7 @@ import { EventState } from "@models/event-state";
 import { Event as ModelEvent } from "@models/event";
 import { MarkdownService } from "ngx-markdown";
 import { ImageCroppedEvent } from "ngx-image-cropper";
+import { ApprovalService } from "@services/approvalService/approval.service";
 
 describe("PreviewDetails", () => {
   let component: PostDetails;
@@ -29,9 +30,28 @@ describe("PreviewDetails", () => {
     deleteEvent: vi.fn(),
   };
 
+  const approvalService = {
+    setApprovalEventStatus: vi.fn(),
+  };
+
   const closedCount = signal(0);
   const event = signal<ModelEvent | null>(null);
   const modalMode = signal(ModalMode.create);
+
+  const approvalEvent: ModelEvent = {
+    id: "1",
+    title: "Test Event",
+    eventEndDate: new Date().toISOString(),
+    eventStartDate: new Date().toISOString(),
+    imageAltText: "Test Image Alt Text",
+    imageUrl: "https://example.com/image.jpg",
+    organizer: null,
+    publicationDate: new Date().toISOString(),
+    state: EventState.OnHold,
+    tags: [],
+    content: "Test Content",
+  };
+
   let postForm: FieldTree<PostDetailsForm>;
   let deleteForm: FieldTree<string>;
   let cropForm: FieldTree<CropImageForm>;
@@ -56,6 +76,7 @@ describe("PreviewDetails", () => {
       providers: [
         { provide: TagService, useValue: tagService },
         { provide: OrganizerEventService, useValue: organizerEventService },
+        { provide: ApprovalService, useValue: approvalService },
         MarkdownService,
       ],
     }).compileComponents();
@@ -64,7 +85,7 @@ describe("PreviewDetails", () => {
       bindings: [twoWayBinding("modalMode", modalMode), inputBinding("event", event)],
     });
     component = fixture.componentInstance;
-    tagService.getAllTags.mockReturnValue(new Promise<Tag[]>((resolve) => resolve([])));
+    tagService.getAllTags.mockReturnValue(Promise.resolve<Tag[]>([]));
     closedCount.set(0);
     postForm = component.postForm;
     deleteForm = component.deleteConfirmationForm;
@@ -76,6 +97,7 @@ describe("PreviewDetails", () => {
   afterEach(() => {
     vi.clearAllMocks();
     event.set(null);
+    deleteForm().value.set("");
   });
 
   function setValidForm() {
@@ -472,5 +494,113 @@ describe("PreviewDetails", () => {
     expect(cropForm.imageUrl().value()).toBe("");
     expect(component.imageUrl()).toBe("");
     expect(component.cropMenuOpened()).toBe(true);
+  });
+
+  it("should not call ApprovalService.setApprovalEventStatus() when status is not 'Moderator'", async () => {
+    modalMode.set(ModalMode.modify);
+    event.set(approvalEvent);
+    component.showRefusalForm.set(true);
+    await fixture.whenStable();
+
+    component.handleApproval();
+
+    expect(approvalService.setApprovalEventStatus).not.toHaveBeenCalled();
+  });
+
+  it("should reset refusal form when resetRefusalForm() is called", async () => {
+    component.statusForm().value.set("Some refusal reason");
+    component.showRefusalForm.set(true);
+    await fixture.whenStable();
+
+    component.resetRefusalForm();
+
+    expect(component.statusForm().value()).toBe("");
+    expect(component.showRefusalForm()).toBe(false);
+    expect(approvalService.setApprovalEventStatus).not.toHaveBeenCalled();
+  });
+
+  it("should call ApprovalService.setApprovalEventStatus() when status is 'Moderator' and is refusing the post", async () => {
+    modalMode.set(ModalMode.moderator);
+    event.set(approvalEvent);
+
+    component.showRefusalForm.set(true);
+    component.statusForm().value.set("Some refusal reason");
+    await fixture.whenStable();
+
+    await component.handleRefusal();
+
+    expect(approvalService.setApprovalEventStatus).toHaveBeenCalledWith(
+      "1",
+      EventState.Denied,
+      "Some refusal reason",
+    );
+    expect(closedCount(), "closed event should have been called").toBe(1);
+  });
+
+  it("should call ApprovalService.setApprovalEventStatus() when status is 'Moderator' and is approving the post", async () => {
+    modalMode.set(ModalMode.moderator);
+    event.set(approvalEvent);
+    component.showRefusalForm.set(false);
+    component.statusForm().value.set("");
+    await fixture.whenStable();
+    expect(component.statusForm().valid()).toBe(true);
+
+    await component.handleApproval();
+
+    expect(approvalService.setApprovalEventStatus).toHaveBeenCalledWith(
+      "1",
+      EventState.Approved,
+      "",
+    );
+    expect(closedCount(), "closed event should have been called").toBe(1);
+  });
+
+  it("should call ApprovalService.setApprovalEventStatus() as approval without message when selecting refusal, then reset and approve", async () => {
+    modalMode.set(ModalMode.moderator);
+    event.set(approvalEvent);
+    component.showRefusalForm.set(true);
+    component.statusForm().value.set("Some refusal reason");
+    await fixture.whenStable();
+
+    component.resetRefusalForm();
+
+    expect(component.statusForm().value()).toBe("");
+    expect(component.showRefusalForm()).toBe(false);
+    expect(component.statusForm().valid()).toBe(true);
+    await fixture.whenStable();
+
+    await component.handleApproval();
+
+    expect(approvalService.setApprovalEventStatus).toHaveBeenCalledWith(
+      "1",
+      EventState.Approved,
+      "",
+    );
+    expect(closedCount(), "closed event should have been called").toBe(1);
+  });
+
+  it("should call ApprovalService.setApprovalEventStatus() and handle generic error when status is 'Moderator' and is approving the post", async () => {
+    modalMode.set(ModalMode.moderator);
+    approvalService.setApprovalEventStatus.mockRejectedValue(new Error("Some error occurred"));
+    event.set(approvalEvent);
+    component.showRefusalForm.set(false);
+    component.statusForm().value.set("");
+    await fixture.whenStable();
+    expect(component.statusForm().valid()).toBe(true);
+
+    await component.handleApproval();
+
+    expect(approvalService.setApprovalEventStatus).toHaveBeenCalledWith(
+      "1",
+      EventState.Approved,
+      "",
+    );
+    expect(closedCount(), "closed event should not have been called").toBe(0);
+    expect(component.statusForm().errors(), "form should have errors").length(1);
+    const error = component.statusForm().errors()![0];
+    expect(error.kind, "error kind should be 'serverError'").toBe("serverError");
+    expect(error.message, "error message should be 'approval.modal.error-toast-message'").toBe(
+      "approval.modal.error-toast-message",
+    );
   });
 });
