@@ -8,21 +8,22 @@ import { emptyPaginatedResponse } from "@services/apiService/api.service";
 describe("Approvals", () => {
   let component: Approvals;
   let fixture: ComponentFixture<Approvals>;
-  let approvalService = {
+  const approvalService = {
     getApprovalEvents: vi.fn(),
   };
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Approvals,         
+      imports: [
+        Approvals,
         TranslocoTestingModule.forRoot({
-                langs: {
-                  en: {},
-                  fr: {},
-                },
-                preloadLangs: true,
-                translocoConfig: {},
-              }),
+          langs: {
+            en: {},
+            fr: {},
+          },
+          preloadLangs: true,
+          translocoConfig: {},
+        }),
       ],
       providers: [{ provide: ApprovalService, useValue: approvalService }],
     }).compileComponents();

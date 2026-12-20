@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, Input, signal } from "@angular/core";
+import { Component, computed, inject, input, signal } from "@angular/core";
 import { User } from "@models/user";
 import { UserType } from "@models/user-types";
 import { UserResponseDTO } from "@models/userResponseDTO.interface";

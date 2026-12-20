@@ -1,5 +1,5 @@
 import { Component, input } from "@angular/core";
-import { FieldState, FieldTree } from "@angular/forms/signals";
+import { FieldState } from "@angular/forms/signals";
 import { TranslocoPipe } from "@jsverse/transloco";
 
 @Component({

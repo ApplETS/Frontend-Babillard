@@ -13,13 +13,32 @@ import { Constants } from "@models/constants";
 import { Event as ModelEvent } from "@models/event";
 import { EventState } from "@models/event-state";
 import { ModalMode } from "@models/modal-mode";
-import { emptyPaginatedResponse, PaginatedResponse, PaginationParameters } from "@services/apiService/api.service";
-import { ApprovalService, PaginatedApprovalEventsParameters } from "@services/approvalService/approval.service";
+import {
+  emptyPaginatedResponse,
+  PaginatedResponse,
+  PaginationParameters,
+} from "@services/apiService/api.service";
+import {
+  ApprovalService,
+  PaginatedApprovalEventsParameters,
+} from "@services/approvalService/approval.service";
 import { debounce, interval } from "rxjs";
 
 @Component({
   selector: "app-approvals",
-  imports: [Modal, LoadingSpinner, TranslocoPipe, FormField, FormRoot, Search, BooleanSelect, TranslocoDirective, Pagination, ApprovalTable, PostDetails],
+  imports: [
+    Modal,
+    LoadingSpinner,
+    TranslocoPipe,
+    FormField,
+    FormRoot,
+    Search,
+    BooleanSelect,
+    TranslocoDirective,
+    Pagination,
+    ApprovalTable,
+    PostDetails,
+  ],
   templateUrl: "./approvals.html",
 })
 export class Approvals {
@@ -52,24 +71,26 @@ export class Approvals {
       });
   }
 
-  searchEventForm = form<SearchEventForm>(signal({
-    title: "",
-    startDate: "",
-    endDate: "",
-    activityAreas: [],
-    tags: [],
-    state: EventState.All,
-    pagination: {
-      page: 1,
-      pageSize: 10,
-      descending: false,
-      orderBy: "Publication.PublicationDate",
-      pageNumber: 1,
-    },
-  }), {
-    submission: {
-      action: async (field) => {
-        const parameters: PaginatedApprovalEventsParameters = {
+  searchEventForm = form<SearchEventForm>(
+    signal({
+      title: "",
+      startDate: "",
+      endDate: "",
+      activityAreas: [],
+      tags: [],
+      state: EventState.All,
+      pagination: {
+        page: 1,
+        pageSize: 10,
+        descending: false,
+        orderBy: "Publication.PublicationDate",
+        pageNumber: 1,
+      },
+    }),
+    {
+      submission: {
+        action: async (field) => {
+          const parameters: PaginatedApprovalEventsParameters = {
             title: field.title().value(),
             startDate: field.startDate().value(),
             endDate: field.endDate().value(),
@@ -80,12 +101,13 @@ export class Approvals {
             pageSize: field.pagination().value().pageSize,
             orderBy: field.pagination().value().orderBy,
             descending: field.pagination().value().descending,
-        };
+          };
 
-        this.paginatedEvents.set(await this.approvalService.getApprovalEvents(parameters));
-      }
-    }
-  });
+          this.paginatedEvents.set(await this.approvalService.getApprovalEvents(parameters));
+        },
+      },
+    },
+  );
 
   modalMode = signal<ModalMode>(ModalMode.default);
 

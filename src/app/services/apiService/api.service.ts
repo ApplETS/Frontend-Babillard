@@ -92,14 +92,15 @@ export abstract class ApiService {
   ): Promise<T> {
     if (!action.endsWith("/") && routeParameters.length > 0) {
       action += "/";
-
     }
 
     if (routeParameters.length > 0) {
       action += routeParameters.join("/");
     }
 
-    return await lastValueFrom(this.httpService.patch<T>(action, body, { params: queryParameters }));
+    return await lastValueFrom(
+      this.httpService.patch<T>(action, body, { params: queryParameters }),
+    );
   }
 
   protected async patchMultipartForm<T>(

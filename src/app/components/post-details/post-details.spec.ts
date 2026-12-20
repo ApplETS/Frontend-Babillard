@@ -30,8 +30,8 @@ describe("PreviewDetails", () => {
     deleteEvent: vi.fn(),
   };
 
-  const approvalService = { 
-    setApprovalEventStatus: vi.fn()
+  const approvalService = {
+    setApprovalEventStatus: vi.fn(),
   };
 
   const closedCount = signal(0);
@@ -529,7 +529,11 @@ describe("PreviewDetails", () => {
 
     await component.handleRefusal();
 
-    expect(approvalService.setApprovalEventStatus).toHaveBeenCalledWith("1", EventState.Denied, "Some refusal reason");
+    expect(approvalService.setApprovalEventStatus).toHaveBeenCalledWith(
+      "1",
+      EventState.Denied,
+      "Some refusal reason",
+    );
     expect(closedCount(), "closed event should have been called").toBe(1);
   });
 
@@ -543,7 +547,11 @@ describe("PreviewDetails", () => {
 
     await component.handleApproval();
 
-    expect(approvalService.setApprovalEventStatus).toHaveBeenCalledWith("1", EventState.Approved, "");
+    expect(approvalService.setApprovalEventStatus).toHaveBeenCalledWith(
+      "1",
+      EventState.Approved,
+      "",
+    );
     expect(closedCount(), "closed event should have been called").toBe(1);
   });
 
@@ -563,7 +571,11 @@ describe("PreviewDetails", () => {
 
     await component.handleApproval();
 
-    expect(approvalService.setApprovalEventStatus).toHaveBeenCalledWith("1", EventState.Approved, "");
+    expect(approvalService.setApprovalEventStatus).toHaveBeenCalledWith(
+      "1",
+      EventState.Approved,
+      "",
+    );
     expect(closedCount(), "closed event should have been called").toBe(1);
   });
 
@@ -578,7 +590,11 @@ describe("PreviewDetails", () => {
 
     await component.handleApproval();
 
-    expect(approvalService.setApprovalEventStatus).toHaveBeenCalledWith("1", EventState.Approved, "");
+    expect(approvalService.setApprovalEventStatus).toHaveBeenCalledWith(
+      "1",
+      EventState.Approved,
+      "",
+    );
     expect(closedCount(), "closed event should not have been called").toBe(0);
     expect(component.statusForm().errors(), "form should have errors").length(1);
     const error = component.statusForm().errors()![0];

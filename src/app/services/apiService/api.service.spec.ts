@@ -60,7 +60,12 @@ export class TestApiService extends ApiService {
     return await super.delete<T>(action, routeParameters, queryParameters);
   }
 
-  public override async patch<T>(action: string, body: unknown, routeParameters?: unknown[], queryParameters?: HttpParams): Promise<T> {
+  public override async patch<T>(
+    action: string,
+    body: unknown,
+    routeParameters?: unknown[],
+    queryParameters?: HttpParams,
+  ): Promise<T> {
     return await super.patch<T>(action, body, routeParameters, queryParameters);
   }
 }

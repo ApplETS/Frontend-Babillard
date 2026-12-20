@@ -9,7 +9,19 @@ import {
   signal,
   viewChild,
 } from "@angular/core";
-import { debounce, disabled, FieldTree, form, FormField, maxLength, required, submit, TreeValidationResult, validate, FormRoot } from "@angular/forms/signals";
+import {
+  debounce,
+  disabled,
+  FieldTree,
+  form,
+  FormField,
+  maxLength,
+  required,
+  submit,
+  TreeValidationResult,
+  validate,
+  FormRoot,
+} from "@angular/forms/signals";
 import { Combobox } from "@components/combobox/combobox";
 import { FaIconComponent } from "@fortawesome/angular-fontawesome";
 import { faMobileScreen, faXmark } from "@fortawesome/free-solid-svg-icons";
@@ -43,8 +55,8 @@ import { FormSubmittingIndicator } from "@components/form-submitting-indicator/f
     ImageCropperComponent,
     FormRoot,
     InputWrapper,
-    FormSubmittingIndicator
-],
+    FormSubmittingIndicator,
+  ],
   styles: `
     @reference "#styles.css";
 
@@ -383,7 +395,9 @@ export class PostDetails implements OnInit {
       return;
     }
 
-    const success = await submit(this.statusForm, (field) => this.submitApprovalForm(field, EventState.Approved));
+    const success = await submit(this.statusForm, (field) =>
+      this.submitApprovalForm(field, EventState.Approved),
+    );
     if (success) this.closed.emit(true);
   }
 
@@ -397,14 +411,23 @@ export class PostDetails implements OnInit {
       return;
     }
 
-    const success = await submit(this.statusForm, (field) => this.submitApprovalForm(field, EventState.Denied));
+    const success = await submit(this.statusForm, (field) =>
+      this.submitApprovalForm(field, EventState.Denied),
+    );
     if (success) this.closed.emit(true);
   }
 
-  private async submitApprovalForm(form: FieldTree<string>, eventStatus: EventState): Promise<TreeValidationResult> {
+  private async submitApprovalForm(
+    form: FieldTree<string>,
+    eventStatus: EventState,
+  ): Promise<TreeValidationResult> {
     try {
-      await this.approvalService.setApprovalEventStatus(this.event()!.id, eventStatus, form().value());
-    } catch (e: unknown) {
+      await this.approvalService.setApprovalEventStatus(
+        this.event()!.id,
+        eventStatus,
+        form().value(),
+      );
+    } catch {
       return { kind: "serverError", message: "approval.modal.error-toast-message" };
     }
   }

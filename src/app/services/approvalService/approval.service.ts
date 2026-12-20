@@ -1,7 +1,11 @@
 import { HttpErrorResponse, HttpParams, HttpStatusCode } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { EventState } from "@models/event-state";
-import { ApiService, PaginatedResponse, PaginationParameters } from "@services/apiService/api.service";
+import {
+  ApiService,
+  PaginatedResponse,
+  PaginationParameters,
+} from "@services/apiService/api.service";
 import { Event as ModelEvent } from "@models/event";
 
 @Injectable({

@@ -31,5 +31,4 @@ export class ApprovalTable {
   activityAreaName(activityArea: ActivityArea): string {
     return this.translocoService.activeLang() === "fr" ? activityArea.nameFr : activityArea.nameEn;
   }
-
 }

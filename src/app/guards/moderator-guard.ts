@@ -6,7 +6,7 @@ import { AuthService } from "@services/authService/auth.service";
 export const moderatorGuard: CanActivateFn = () => {
   const authService = inject(AuthService);
   const isAuthenticated = authService.isAuthenticated();
-  
+
   if (!isAuthenticated) {
     return false;
   }

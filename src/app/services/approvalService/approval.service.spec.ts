@@ -12,10 +12,7 @@ describe("ApprovalService", () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [
-        provideHttpClient(),
-        provideHttpClientTesting()
-      ]
+      providers: [provideHttpClient(), provideHttpClientTesting()],
     });
     service = TestBed.inject(ApprovalService);
     httpClient = TestBed.inject(HttpTestingController);
@@ -30,14 +27,16 @@ describe("ApprovalService", () => {
       data: [{ id: "1", name: "Test Event" }] as any[], // Replace with actual Event type if needed
       total: 1,
       page: 1,
-      pageSize: 10
+      pageSize: 10,
     };
 
     const parameters = { page: 1, pageSize: 10 } as any; // Replace with actual PaginatedApprovalEventsParameters type if needed
 
     const responsePromise = service.getApprovalEvents(parameters);
 
-    const req = httpClient.expectOne(`${environment.API_URL}/api/moderator-events/?page=1&pageSize=10`);
+    const req = httpClient.expectOne(
+      `${environment.API_URL}/api/moderator-events/?page=1&pageSize=10`,
+    );
     expect(req.request.method).toBe("GET");
     expect(req.request.body).toBeNull();
     req.flush(mockResponse);
@@ -49,10 +48,12 @@ describe("ApprovalService", () => {
   it("should call /api/moderator-events/{eventId}/state when setApprovalEventStatus is called", async () => {
     const eventId = "1";
     const status = EventState.Approved;
-    
+
     const responsePromise = service.setApprovalEventStatus(eventId, status);
 
-    const req = httpClient.expectOne(`${environment.API_URL}/api/moderator-events/${eventId}/state?newState=${status}&reason=`);
+    const req = httpClient.expectOne(
+      `${environment.API_URL}/api/moderator-events/${eventId}/state?newState=${status}&reason=`,
+    );
     expect(req.request.method).toBe("PATCH");
     expect(req.request.body).toBeNull();
     expect(req.request.params.get("newState")).toBe(status);
@@ -70,7 +71,9 @@ describe("ApprovalService", () => {
 
     const responsePromise = service.setApprovalEventStatus(eventId, status, refusalReason);
 
-    const req = httpClient.expectOne(`${environment.API_URL}/api/moderator-events/${eventId}/state?newState=${status}&reason=${encodeURIComponent(refusalReason)}`);
+    const req = httpClient.expectOne(
+      `${environment.API_URL}/api/moderator-events/${eventId}/state?newState=${status}&reason=${encodeURIComponent(refusalReason)}`,
+    );
     expect(req.request.method).toBe("PATCH");
     expect(req.request.body).toBeNull();
     expect(req.request.params.get("newState")).toBe(status);
@@ -87,7 +90,9 @@ describe("ApprovalService", () => {
 
     const responsePromise = service.setApprovalEventStatus(eventId, status);
 
-    const req = httpClient.expectOne(`${environment.API_URL}/api/moderator-events/${eventId}/state?newState=${status}&reason=`);
+    const req = httpClient.expectOne(
+      `${environment.API_URL}/api/moderator-events/${eventId}/state?newState=${status}&reason=`,
+    );
     expect(req.request.method).toBe("PATCH");
     req.flush("Bad Request", { status: 400, statusText: "Bad Request" });
 
@@ -100,7 +105,9 @@ describe("ApprovalService", () => {
 
     const responsePromise = service.setApprovalEventStatus(eventId, status);
 
-    const req = httpClient.expectOne(`${environment.API_URL}/api/moderator-events/${eventId}/state?newState=${status}&reason=`);
+    const req = httpClient.expectOne(
+      `${environment.API_URL}/api/moderator-events/${eventId}/state?newState=${status}&reason=`,
+    );
     expect(req.request.method).toBe("PATCH");
     req.error(new ProgressEvent("Unexpected error"));
 
