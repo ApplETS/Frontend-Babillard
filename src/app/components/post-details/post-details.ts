@@ -403,22 +403,24 @@ export class PostDetails implements OnInit {
     try {
       await this.approvalService.setApprovalEventStatus(this.event()!.id, eventStatus, form().value());
     } catch (e: unknown) {
-      if (!(e instanceof Error)) {
-        return { kind: "serverError", message: "approval.modal.error-toast-message" };
-      }
+      return { kind: "serverError", message: "approval.modal.error-toast-message" };
     }
   }
 
   showRefusalForm = signal(false);
   refusalForm = form<string>(signal(""), (schema) => {
     required(schema, { when: () => this.showRefusalForm() });
-    validate(schema, ({ value}) => {
+    validate(schema, ({ value }) => {
+      if (!this.showRefusalForm()) {
+        return null;
+      }
+
       if (value().trim().length === 0) {
         return { kind: "empty" };
       }
 
       return null;
-    })
+    });
     disabled(schema, () => this.modalMode() !== ModalMode.moderator);
   });
 }

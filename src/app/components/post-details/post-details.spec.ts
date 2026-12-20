@@ -85,7 +85,7 @@ describe("PreviewDetails", () => {
       bindings: [twoWayBinding("modalMode", modalMode), inputBinding("event", event)],
     });
     component = fixture.componentInstance;
-    tagService.getAllTags.mockReturnValue(new Promise<Tag[]>((resolve) => resolve([])));
+    tagService.getAllTags.mockReturnValue(Promise.resolve<Tag[]>([]));
     closedCount.set(0);
     postForm = component.postForm;
     deleteForm = component.deleteConfirmationForm;
@@ -97,6 +97,7 @@ describe("PreviewDetails", () => {
   afterEach(() => {
     vi.clearAllMocks();
     event.set(null);
+    deleteForm().value.set("");
   });
 
   function setValidForm() {
@@ -538,6 +539,27 @@ describe("PreviewDetails", () => {
     component.showRefusalForm.set(false);
     component.refusalForm().value.set("");
     await fixture.whenStable();
+    expect(component.refusalForm().valid()).toBe(true);
+
+    await component.handleApproval();
+
+    expect(approvalService.setApprovalEventStatus).toHaveBeenCalledWith("1", EventState.Approved, "");
+    expect(closedCount(), "closed event should have been called").toBe(1);
+  });
+
+  it("should call ApprovalService.setApprovalEventStatus() as approval without message when selecting refusal, then reset and approve", async () => {
+    modalMode.set(ModalMode.moderator);
+    event.set(approvalEvent);
+    component.showRefusalForm.set(true);
+    component.refusalForm().value.set("Some refusal reason");
+    await fixture.whenStable();
+
+    component.resetRefusalForm();
+
+    expect(component.refusalForm().value()).toBe("");
+    expect(component.showRefusalForm()).toBe(false);
+    expect(component.refusalForm().valid()).toBe(true);
+    await fixture.whenStable();
 
     await component.handleApproval();
 
@@ -552,6 +574,7 @@ describe("PreviewDetails", () => {
     component.showRefusalForm.set(false);
     component.refusalForm().value.set("");
     await fixture.whenStable();
+    expect(component.refusalForm().valid()).toBe(true);
 
     await component.handleApproval();
 
@@ -563,23 +586,5 @@ describe("PreviewDetails", () => {
     expect(error.message, "error message should be 'approval.modal.error-toast-message'").toBe(
       "approval.modal.error-toast-message",
     );
-  });
-
-  it("should call ApprovalService.setApprovalEventStatus() as approval without message when selecting refusal, then reset and approve", async () => {
-    modalMode.set(ModalMode.moderator);
-    event.set(approvalEvent);
-    component.showRefusalForm.set(true);
-    component.refusalForm().value.set("Some refusal reason");
-    await fixture.whenStable();
-
-    component.resetRefusalForm();
-
-    expect(component.refusalForm().value()).toBe("");
-    expect(component.showRefusalForm()).toBe(false);
-
-    await component.handleApproval();
-
-    expect(approvalService.setApprovalEventStatus).toHaveBeenCalledWith("1", EventState.Approved, "");
-    expect(closedCount(), "closed event should have been called").toBe(1);
   });
 });

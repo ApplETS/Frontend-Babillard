@@ -203,39 +203,39 @@
         [class.justify-start]="modalMode() !== ModalMode.moderator">
         @switch (modalMode()) {
         @case (ModalMode.moderator) {
-        @if (event()?.state !== EventState.Published) {
-        <div class="grid grid-cols-2 gap-6">
-          <button class="font-normal btn btn-success px-8" [disabled]="event()?.state===EventState.Approved"
-            (click)="handleApprove()" type="button" transloco="approval.modal.approve-button">
-            a
-          </button>
-          <button class="font-normal btn btn-error" (click)="showRefusalForm.set(true)" type="button"
-            transloco="approval.modal.reject-button">
-            a
-          </button>
-        </div>
-        } @else {
-        <button class="font-normal btn btn-error px-8" (click)="showRefusalForm.set(true)"
-          transloco="approval.modal.deactivate-button" type="button">
-          a
-        </button>
-        }
-
+          @if (!showRefusalForm()) {
+            @if (event()?.state !== EventState.Published) {
+            <div class="grid grid-cols-2 gap-6">
+              <button class="font-normal btn btn-success px-8" [disabled]="event()?.state===EventState.Approved"
+                (click)="handleApproval()" type="button" transloco="approval.modal.approve-button">
+                a
+              </button>
+              <button class="font-normal btn btn-error" (click)="showRefusalForm.set(true)" type="button"
+                transloco="approval.modal.reject-button">
+                a
+              </button>
+            </div>
+            } @else if (event()?.state === EventState.Published) {
+            <button class="font-normal btn btn-error px-8" (click)="showRefusalForm.set(true)"
+              transloco="approval.modal.deactivate-button" type="button">
+              a
+            </button>
+            }
+          } @else {
+            <form [formRoot]="refusalForm">
+              <app-input-wrapper [translationKey]="event()?.state === EventState.OnHold ? 'approval.refuse-question' : 'approval.deactivate-question'" [formField]="refusalForm" />
+              <div class="flex gap-2">
+                <button type="button" transloco="approval.cancel" class="btn btn-primary" (click)="resetRefusalForm()">Cancel</button>
+                <button type="button" transloco="approval.reject" class="btn btn-error">Reject</button>
+              </div>
+            </form>
+          }
         @if (refusalForm().submitting()) {
         <p>
           Envoi en cours... <span class="loading loading-spinner loading-lg h-10 w-10"></span>
         </p> 
         }
 
-        @if (showRefusalForm()) {
-          <form [formRoot]="refusalForm">
-            <app-input-wrapper [translationKey]="event()?.state === EventState.OnHold ? 'approval.refuse-question' : 'approval.deactivate-question'" [formField]="refusalForm" />
-            <div class="flex gap-2">
-              <button type="button" class="btn btn-error">Submit</button>
-              <button type="button" class="btn btn-secondary">Cancel</button>
-            </div>
-          </form>
-        }
         <!-- (
 					)}
 				</>
