@@ -25,7 +25,7 @@ export class ApprovalService extends ApiService {
     return response;
   }
 
-  async setApprovalEventStatus(eventId: string, status: EventState, refusalReason = ""): Promise<void> {
+  async setApprovalEventStatus(eventId: string, newState: EventState, reason = ""): Promise<void> {
     try {
       await this.patch<void>(
         this.getActionUrl(`${eventId}/state`),
@@ -33,8 +33,8 @@ export class ApprovalService extends ApiService {
         [],
         new HttpParams({
           fromObject: {
-            status,
-            refusalReason,
+            newState,
+            reason,
           },
         }),
       );
