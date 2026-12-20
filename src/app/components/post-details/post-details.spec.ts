@@ -37,6 +37,21 @@ describe("PreviewDetails", () => {
   const closedCount = signal(0);
   const event = signal<ModelEvent | null>(null);
   const modalMode = signal(ModalMode.create);
+
+  const approvalEvent: ModelEvent = {
+    id: "1",
+    title: "Test Event",
+    eventEndDate: new Date().toISOString(),
+    eventStartDate: new Date().toISOString(),
+    imageAltText: "Test Image Alt Text",
+    imageUrl: "https://example.com/image.jpg",
+    organizer: null,
+    publicationDate: new Date().toISOString(),
+    state: EventState.OnHold,
+    tags: [],
+    content: "Test Content",
+  };
+
   let postForm: FieldTree<PostDetailsForm>;
   let deleteForm: FieldTree<string>;
   let cropForm: FieldTree<CropImageForm>;
@@ -482,24 +497,89 @@ describe("PreviewDetails", () => {
 
   it("should not call ApprovalService.setApprovalEventStatus() when status is not 'Moderator'", async () => {
     modalMode.set(ModalMode.modify);
-    event.set({
-      id: "1",
-      title: "Test Title",
-      content: "",
-      imageAltText: "",
-      imageUrl: "",
-      publicationDate: null,
-      eventEndDate: "",
-      eventStartDate: "",
-      state: EventState.OnHold,
-      organizer: null,
-      tags: []
-    });
+    event.set(approvalEvent);
     component.showRefusalForm.set(true);
     await fixture.whenStable();
 
-    component.handleApprove();
+    component.handleApproval();
 
     expect(approvalService.setApprovalEventStatus).not.toHaveBeenCalled();
-  })
+  });
+
+  it("should reset refusal form when resetRefusalForm() is called", async () => {
+    component.refusalForm().value.set("Some refusal reason");
+    component.showRefusalForm.set(true);
+    await fixture.whenStable();
+
+    component.resetRefusalForm();
+
+    expect(component.refusalForm().value()).toBe("");
+    expect(component.showRefusalForm()).toBe(false);
+    expect(approvalService.setApprovalEventStatus).not.toHaveBeenCalled();
+  });
+
+  it("should call ApprovalService.setApprovalEventStatus() when status is 'Moderator' and is refusing the post", async () => {
+    modalMode.set(ModalMode.moderator);
+    event.set(approvalEvent);
+
+    component.showRefusalForm.set(true);
+    component.refusalForm().value.set("Some refusal reason");
+    await fixture.whenStable();
+
+    await component.handleRefusal();
+
+    expect(approvalService.setApprovalEventStatus).toHaveBeenCalledWith("1", EventState.Denied, "Some refusal reason");
+    expect(closedCount(), "closed event should have been called").toBe(1);
+  });
+
+  it("should call ApprovalService.setApprovalEventStatus() when status is 'Moderator' and is approving the post", async () => {
+    modalMode.set(ModalMode.moderator);
+    event.set(approvalEvent);
+    component.showRefusalForm.set(false);
+    component.refusalForm().value.set("");
+    await fixture.whenStable();
+
+    await component.handleApproval();
+
+    expect(approvalService.setApprovalEventStatus).toHaveBeenCalledWith("1", EventState.Approved, "");
+    expect(closedCount(), "closed event should have been called").toBe(1);
+  });
+
+  it("should call ApprovalService.setApprovalEventStatus() and handle generic error when status is 'Moderator' and is approving the post", async () => {
+    modalMode.set(ModalMode.moderator);
+    approvalService.setApprovalEventStatus.mockRejectedValue(new Error("Some error occurred"));
+    event.set(approvalEvent);
+    component.showRefusalForm.set(false);
+    component.refusalForm().value.set("");
+    await fixture.whenStable();
+
+    await component.handleApproval();
+
+    expect(approvalService.setApprovalEventStatus).toHaveBeenCalledWith("1", EventState.Approved, "");
+    expect(closedCount(), "closed event should not have been called").toBe(0);
+    expect(component.refusalForm().errors(), "form should have errors").length(1);
+    const error = component.refusalForm().errors()![0];
+    expect(error.kind, "error kind should be 'serverError'").toBe("serverError");
+    expect(error.message, "error message should be 'approval.modal.error-toast-message'").toBe(
+      "approval.modal.error-toast-message",
+    );
+  });
+
+  it("should call ApprovalService.setApprovalEventStatus() as approval without message when selecting refusal, then reset and approve", async () => {
+    modalMode.set(ModalMode.moderator);
+    event.set(approvalEvent);
+    component.showRefusalForm.set(true);
+    component.refusalForm().value.set("Some refusal reason");
+    await fixture.whenStable();
+
+    component.resetRefusalForm();
+
+    expect(component.refusalForm().value()).toBe("");
+    expect(component.showRefusalForm()).toBe(false);
+
+    await component.handleApproval();
+
+    expect(approvalService.setApprovalEventStatus).toHaveBeenCalledWith("1", EventState.Approved, "");
+    expect(closedCount(), "closed event should have been called").toBe(1);
+  });
 });

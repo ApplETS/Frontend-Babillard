@@ -28,6 +28,7 @@ import { TagService } from "@services/tagService/tag-service";
 import { MarkdownComponent } from "ngx-markdown";
 import { ImageCroppedEvent, ImageCropperComponent } from "ngx-image-cropper";
 import { InputWrapper } from "@components/input-wrapper/input-wrapper";
+import { ApprovalService } from "@services/approvalService/approval.service";
 
 @Component({
   selector: "app-post-details",
@@ -65,6 +66,7 @@ export class PostDetails implements OnInit {
 
   tagService = inject(TagService);
   organizerEventService = inject(OrganizerEventService);
+  approvalService = inject(ApprovalService);
   protected readonly Constants = Constants;
   private readonly defaultForm: PostDetailsForm = {
     content: "",
@@ -369,12 +371,42 @@ export class PostDetails implements OnInit {
     }
   }
 
-  handleApprove() {
-    
+  resetRefusalForm() {
+    this.refusalForm().value.set("");
+    this.showRefusalForm.set(false);
   }
 
-  private async submitApprovalForm(form: FieldTree<string>): Promise<TreeValidationResult> {
+  async handleApproval() {
+    if (this.modalMode() !== ModalMode.moderator) {
+      return;
+    }
 
+    const success = await submit(this.refusalForm, (field) => this.submitApprovalForm(field, EventState.Approved));
+    if (success) this.closed.emit(true);
+  }
+
+  async handleRefusal() {
+    if (this.modalMode() !== ModalMode.moderator) {
+      return;
+    }
+
+    if (this.refusalForm().invalid()) {
+      this.refusalForm().markAsDirty();
+      return;
+    }
+
+    const success = await submit(this.refusalForm, (field) => this.submitApprovalForm(field, EventState.Denied));
+    if (success) this.closed.emit(true);
+  }
+
+  private async submitApprovalForm(form: FieldTree<string>, eventStatus: EventState): Promise<TreeValidationResult> {
+    try {
+      await this.approvalService.setApprovalEventStatus(this.event()!.id, eventStatus, form().value());
+    } catch (e: unknown) {
+      if (!(e instanceof Error)) {
+        return { kind: "serverError", message: "approval.modal.error-toast-message" };
+      }
+    }
   }
 
   showRefusalForm = signal(false);
