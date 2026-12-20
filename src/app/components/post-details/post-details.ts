@@ -29,6 +29,7 @@ import { MarkdownComponent } from "ngx-markdown";
 import { ImageCroppedEvent, ImageCropperComponent } from "ngx-image-cropper";
 import { InputWrapper } from "@components/input-wrapper/input-wrapper";
 import { ApprovalService } from "@services/approvalService/approval.service";
+import { FormSubmittingIndicator } from "@components/form-submitting-indicator/form-submitting-indicator";
 
 @Component({
   selector: "app-post-details",
@@ -41,7 +42,8 @@ import { ApprovalService } from "@services/approvalService/approval.service";
     MarkdownComponent,
     ImageCropperComponent,
     FormRoot,
-    InputWrapper
+    InputWrapper,
+    FormSubmittingIndicator
 ],
   styles: `
     @reference "#styles.css";

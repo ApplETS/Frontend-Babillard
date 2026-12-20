@@ -416,5 +416,8 @@
 	},
 	"search": {
 		"action-empty": "Effacer la recherche"
+	},
+	"form-submitting-indicator": {
+		"submitting": "Envoi en cours..."
 	}
 }
