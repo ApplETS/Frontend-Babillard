@@ -263,8 +263,8 @@
         @case (ModalMode.create)
         @case (ModalMode.modify)
         @case (ModalMode.duplicate) {
-        <button class="btn btn-info px-8 font-normal" [disabled]="event()?.state === EventState.Approved"
-          (click)="handleDraft()" type="button" [transloco]="submitButtonLabel()">
+        <button class="btn btn-info px-8 font-normal" (click)="handleDraft()" 
+          type="button" [transloco]="submitButtonLabel()">
           a
         </button>
         <app-form-submitting-indicator [form]="postForm()" />
