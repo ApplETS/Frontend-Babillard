@@ -4,6 +4,7 @@
     @if (fieldState().required()) {
       <span class="text-error">*</span>
     }
+    <ng-content select="information" />
     <div
       class="input-wrapper-field mt-1"
       [class.disabled]="fieldState().disabled()"
