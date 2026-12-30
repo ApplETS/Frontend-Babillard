@@ -1,5 +1,5 @@
-<dialog class="modal" #modal (close)="closed.emit()">
-  <div class="modal-box flex justify-center items-center max-w-full">
+<dialog class="modal modal-bottom md:modal-middle" #modal (close)="closed.emit()">
+  <div class="modal-box flex justify-center max-w-full">
     <ng-content />
   </div>
   <form method="dialog" class="modal-backdrop">

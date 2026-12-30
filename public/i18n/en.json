@@ -418,6 +418,6 @@
     "action-empty": "Clear search"
   },
   "form-submitting-indicator": {
-		"submitting": "Envoi en cours..."
+		"submitting": "Now submitting..."
 	}
 }

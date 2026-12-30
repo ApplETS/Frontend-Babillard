@@ -21,6 +21,7 @@ import {
   TreeValidationResult,
   validate,
   FormRoot,
+  minLength,
 } from "@angular/forms/signals";
 import { Combobox } from "@components/combobox/combobox";
 import { FaIconComponent } from "@fortawesome/angular-fontawesome";
@@ -100,6 +101,7 @@ export class PostDetails implements OnInit {
     required(schema.eventStartDate, { when: () => this.modalMode() !== ModalMode.moderator });
     required(schema.eventEndDate, { when: () => this.modalMode() !== ModalMode.moderator });
     required(schema.imageAltText, { when: () => this.modalMode() !== ModalMode.moderator });
+    minLength(schema.tags, 1, { message: "post.modal.noTagsError" });
     maxLength(schema.tags, 5, { message: "post.modal.tooManyTagsError" });
     validate(schema.eventStartDate, ({ value, valueOf }) => {
       const startDate = value();
@@ -124,6 +126,7 @@ export class PostDetails implements OnInit {
           return false;
       }
     });
+    disabled(schema.eventEndDate, () => this.postForm.eventStartDate().invalid());
   });
 
   deleteConfirmationOpened = signal(false);
@@ -178,8 +181,7 @@ export class PostDetails implements OnInit {
   canAddTag = computed(
     () =>
       !this.postForm.tags().disabled() &&
-      this.postForm.tags().value().length < this.postForm.tags().maxLength!()! &&
-      this.modalMode() !== ModalMode.moderator,
+      this.postForm.tags().value().length < this.postForm.tags().maxLength!()!
   );
 
   availableTags = computed(() =>
@@ -308,6 +310,8 @@ export class PostDetails implements OnInit {
 
   async handleDraft() {
     if (this.postForm().invalid() || this.cropImageForm().invalid()) {
+      this.postForm().markAsDirty();
+      this.cropImageForm().markAsDirty();
       return;
     }
 
