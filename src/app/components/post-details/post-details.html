@@ -14,10 +14,10 @@
         }
       </div>
       <div class="flex mb-3 w-full">
-        <div class="grid grid-cols-3 gap-4 w-full">
-          <div class="col-span-2 mt-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 w-full">
+          <div class="col-span-1 md:col-span-2 mt-4">
             <app-input-wrapper translationKey="post.modal.title" [formField]="postForm.title" />
-            <div class="grid grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div class="mt-3">
                 <app-input-wrapper translationKey="post.modal.published-date" [formField]="postForm.publicationDate"
                   inputType="datetime-local" />
