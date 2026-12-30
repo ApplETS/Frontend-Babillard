@@ -17,6 +17,7 @@ import { BooleanSelect } from "@components/boolean-select/boolean-select";
 import { Search } from "@components/search/search";
 import { Constants } from "@models/constants";
 import { DropdownMenuItemAction } from "@components/dropdown-menu/dropdown-menu";
+import { InputWrapper } from "@components/input-wrapper/input-wrapper";
 
 @Component({
   selector: "app-posts",
@@ -32,6 +33,7 @@ import { DropdownMenuItemAction } from "@components/dropdown-menu/dropdown-menu"
     TranslocoPipe,
     BooleanSelect,
     Search,
+    InputWrapper
   ],
   templateUrl: "./posts.html",
 })
