@@ -3,6 +3,7 @@ import { toObservable } from "@angular/core/rxjs-interop";
 import { form, FormField, FormRoot, submit } from "@angular/forms/signals";
 import { ApprovalTable } from "@components/approval-table/approval-table";
 import { BooleanSelect } from "@components/boolean-select/boolean-select";
+import { InputWrapper } from "@components/input-wrapper/input-wrapper";
 import { LoadingSpinner } from "@components/loading-spinner/loading-spinner";
 import { Modal } from "@components/modal/modal";
 import { Pagination } from "@components/pagination/pagination";
@@ -38,6 +39,7 @@ import { debounce, interval } from "rxjs";
     Pagination,
     ApprovalTable,
     PostDetails,
+    InputWrapper
   ],
   templateUrl: "./approvals.html",
 })
